@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: oklch(100% 0 0);
+  --color-foreground: oklch(20% 0 0);
+  --color-card: oklch(100% 0 0);
+  --color-card-foreground: oklch(20% 0 0);
+  --color-popover: oklch(100% 0 0);
+  --color-popover-foreground: oklch(20% 0 0);
+  --color-primary: oklch(50% 0.2 250);
+  --color-primary-foreground: oklch(100% 0 0);
+  --color-secondary: oklch(96% 0 0);
+  --color-secondary-foreground: oklch(20% 0 0);
+  --color-muted: oklch(96% 0 0);
+  --color-muted-foreground: oklch(45% 0 0);
+  --color-accent: oklch(96% 0 0);
+  --color-accent-foreground: oklch(20% 0 0);
+  --color-destructive: oklch(60% 0.2 25);
+  --color-destructive-foreground: oklch(100% 0 0);
+  --color-border: oklch(90% 0 0);
+  --color-input: oklch(90% 0 0);
+  --color-ring: oklch(50% 0.2 250);
+  --radius: 0.5rem;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @theme inline {
+    --color-background: oklch(10% 0 0);
+    --color-foreground: oklch(98% 0 0);
+    --color-card: oklch(12% 0 0);
+    --color-card-foreground: oklch(98% 0 0);
+    --color-popover: oklch(12% 0 0);
+    --color-popover-foreground: oklch(98% 0 0);
+    --color-primary: oklch(60% 0.2 250);
+    --color-primary-foreground: oklch(10% 0 0);
+    --color-secondary: oklch(15% 0 0);
+    --color-secondary-foreground: oklch(98% 0 0);
+    --color-muted: oklch(15% 0 0);
+    --color-muted-foreground: oklch(65% 0 0);
+    --color-accent: oklch(15% 0 0);
+    --color-accent-foreground: oklch(98% 0 0);
+    --color-destructive: oklch(65% 0.2 25);
+    --color-destructive-foreground: oklch(98% 0 0);
+    --color-border: oklch(20% 0 0);
+    --color-input: oklch(20% 0 0);
+    --color-ring: oklch(60% 0.2 250);
   }
 }
 
+.dark {
+  --color-background: oklch(10% 0 0);
+  --color-foreground: oklch(98% 0 0);
+  --color-card: oklch(12% 0 0);
+  --color-card-foreground: oklch(98% 0 0);
+  --color-popover: oklch(12% 0 0);
+  --color-popover-foreground: oklch(98% 0 0);
+  --color-primary: oklch(60% 0.2 250);
+  --color-primary-foreground: oklch(10% 0 0);
+  --color-secondary: oklch(15% 0 0);
+  --color-secondary-foreground: oklch(98% 0 0);
+  --color-muted: oklch(15% 0 0);
+  --color-muted-foreground: oklch(65% 0 0);
+  --color-accent: oklch(15% 0 0);
+  --color-accent-foreground: oklch(98% 0 0);
+  --color-destructive: oklch(65% 0.2 25);
+  --color-destructive-foreground: oklch(98% 0 0);
+  --color-border: oklch(20% 0 0);
+  --color-input: oklch(20% 0 0);
+  --color-ring: oklch(60% 0.2 250);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Recruiter mode: slightly denser layout */
+.recruiter-mode section {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.recruiter-mode .recruiter-density-tight {
+  gap: 0.75rem;
+}
+
+.recruiter-mode body {
+  font-size: 0.98rem;
+}
+
+.recruiter-mode p {
+  line-height: 1.55;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted-foreground);
+}
+
+/* Print styles for resume */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  @page {
+    margin: 1cm;
+  }
 }
